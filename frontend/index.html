@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Sites com IA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <h1>Gerador de Sites com IA</h1>
+  <p>Descreva o site e a IA cria a página. Depois visualize, edite e salve.</p>
+</header>
+
+<main>
+  <section class="painel">
+    <label for="prompt">O que você quer criar?</label>
+    <textarea id="prompt" rows="3" placeholder="Ex: landing page para uma barbearia em Recife, com preços, fotos e botão de WhatsApp"></textarea>
+
+    <div class="linha">
+      <div>
+        <label for="style">Estilo</label>
+        <select id="style">
+          <option value="moderno">Moderno</option>
+          <option value="minimalista">Minimalista</option>
+          <option value="escuro">Escuro</option>
+          <option value="colorido">Colorido</option>
+          <option value="loja">Loja</option>
+          <option value="portfolio">Portfólio</option>
+          <option value="landing">Landing page</option>
+        </select>
+      </div>
+      <div>
+        <label for="provider">IA</label>
+        <select id="provider">
+          <option value="auto">Automático (Gemini ou Claude)</option>
+          <option value="gemini">Gemini</option>
+          <option value="claude">Claude</option>
+          <option value="local">Sem IA — modelo local</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="apiKey">Chave da IA (opcional, só para esta geração — não é salva)</label>
+    <input id="apiKey" type="password" placeholder="Cole a chave do Gemini ou do Claude, se tiver">
+
+    <button id="gerar">Gerar site</button>
+    <p id="status"></p>
+    <p class="dica">Sem chave, o gerador usa um modelo local e já funciona para testar.</p>
+  </section>
+
+  <section class="resultado">
+    <div class="abas">
+      <button id="abaVisualizar" class="ativa">Visualizar</button>
+      <button id="abaEditar">Editar código</button>
+      <div class="acoes">
+        <button id="salvar">Salvar</button>
+        <button id="baixar">Baixar HTML</button>
+      </div>
+    </div>
+
+    <iframe id="preview" title="Pré-visualização do site gerado" sandbox="allow-scripts"></iframe>
+    <textarea id="editor" rows="20" spellcheck="false" placeholder="O código do site gerado aparece aqui. Edite e clique em Visualizar para ver o resultado."></textarea>
+
+    <h2>Criações salvas</h2>
+    <ul id="salvos"></ul>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
